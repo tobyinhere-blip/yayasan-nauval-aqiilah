@@ -1,0 +1,23 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "/admin/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    { "source": "/admin/", "destination": "/admin/index.html" },
+    { "source": "/admin/beranda", "destination": "/admin/beranda.html" },
+    { "source": "/admin/header-footer", "destination": "/admin/header-footer.html" },
+    { "source": "/admin/berita", "destination": "/admin/berita.html" },
+    { "source": "/admin/berita-form", "destination": "/admin/berita-form.html" },
+    { "source": "/admin/galeri", "destination": "/admin/galeri.html" },
+    { "source": "/admin/unit", "destination": "/admin/unit.html" },
+    { "source": "/admin/tentang", "destination": "/admin/tentang.html" },
+    { "source": "/admin/login", "destination": "/admin/login.html" },
+    { "source": "/admin/seed", "destination": "/admin/seed.html" }
+  ]
+}
