@@ -75,13 +75,21 @@
             <div class="form-grid" style="gap:14px;">
               <div class="form-group">
                 <label class="form-label">Kategori <span class="required">*</span></label>
-                <select id="categoryInput" class="form-select">
-                  <option value="">-- Pilih Kategori --</option>
-                  <option value="Pengumuman">Pengumuman</option>
-                  <option value="Prestasi Yayasan">Prestasi Yayasan</option>
-                  <option value="Kegiatan Santri">Kegiatan Santri</option>
-                  <option value="Kajian Dakwah">Kajian Dakwah</option>
-                </select>
+                <input type="text" id="categoryInput" list="beritaCategoryOptions" class="form-input" placeholder="Pilih atau ketik kategori sendiri...">
+                <datalist id="beritaCategoryOptions">
+                  <option value="Pengumuman">
+                  <option value="Prestasi Yayasan">
+                  <option value="Kegiatan Pendidikan">
+                  <option value="Kegiatan Yayasan">
+                  <option value="Kajian &amp; Pembinaan">
+                </datalist>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+                  <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px;font-size:11px;" onclick="setBeritaCategory('Pengumuman')">Pengumuman</button>
+                  <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px;font-size:11px;" onclick="setBeritaCategory('Prestasi Yayasan')">Prestasi Yayasan</button>
+                  <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px;font-size:11px;" onclick="setBeritaCategory('Kegiatan Pendidikan')">Kegiatan Pendidikan</button>
+                  <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px;font-size:11px;" onclick="setBeritaCategory('Kegiatan Yayasan')">Kegiatan Yayasan</button>
+                </div>
+                <div class="form-hint">Klik salah satu pilihan cepat di atas atau ketik kategori baru langsung.</div>
               </div>
               <div class="form-group">
                 <label class="form-label">Penulis</label>
@@ -100,12 +108,21 @@
               Foto Utama
             </div>
             <div class="form-group">
-              <label class="form-label">URL Foto <span class="required">*</span></label>
-              <input type="text" id="imageInput" class="form-input" placeholder="https://..." oninput="previewImage()">
-              <div class="form-hint">Tempelkan URL gambar dari sumber eksternal (Google Drive, website, dll)</div>
+              <label class="form-label">Upload dari Laptop / Folder</label>
+              <input type="file" id="imageFileInput" accept="image/*" style="display:none" onchange="handleBeritaFileUpload(this)">
+              <button type="button" class="btn btn-outline" onclick="document.getElementById('imageFileInput').click()" style="width:100%;justify-content:center;">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px;height:18px"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                Pilih Foto dari Laptop
+              </button>
+              <div class="form-hint" id="beritaUploadStatus">Otomatis dikompres agar ringan (JPG, PNG, WebP).</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Atau URL Foto <span class="required">*</span></label>
+              <input type="text" id="imageInput" class="form-input" placeholder="https://... atau hasil upload otomatis" oninput="previewImage()">
+              <div class="form-hint">Boleh pilih file dari laptop di atas, atau tempel URL gambar eksternal.</div>
             </div>
             <div class="img-preview-box" id="imgPreview">
-              <span style="color:#94a8a5;font-size:13px;">Preview foto akan muncul di sini</span>
+              <span style="color:#94a3b8;font-size:13px;">Preview foto akan muncul di sini</span>
             </div>
           </div>
 
@@ -174,19 +191,41 @@
       });
     }
 
+    function setBeritaCategory(val) {
+      document.getElementById('categoryInput').value = val;
+    }
+
     function updateSlug() {
       if (!isEdit) {
         document.getElementById('slugInput').value = toSlug(document.getElementById('titleInput').value);
       }
     }
 
+    async function handleBeritaFileUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('beritaUploadStatus');
+      statusEl.textContent = 'Mengompres foto...';
+      try {
+        const { dataUrl, sizeKB } = await compressImageFile(file);
+        document.getElementById('imageInput').value = dataUrl;
+        previewImage();
+        statusEl.textContent = `Siap disimpan: ${file.name} (${sizeKB} KB)`;
+        showToast('Foto berhasil dimuat dan dikompres!', 'success');
+      } catch (err) {
+        statusEl.textContent = 'Otomatis dikompres agar ringan (JPG, PNG, WebP).';
+        showToast(err.message, 'error');
+      }
+      input.value = '';
+    }
+
     function previewImage() {
       const url = document.getElementById('imageInput').value.trim();
       const box = document.getElementById('imgPreview');
       if (url) {
-        box.innerHTML = `<img src="${url}" alt="" onerror="this.parentElement.innerHTML='<span style=color:#e53e3e;font-size:12px>URL gambar tidak dapat dimuat</span>'">`;
+        box.innerHTML = `<img src="${fixAdminImgUrl(url)}" alt="" onerror="this.parentElement.innerHTML='<span style=color:#e53e3e;font-size:12px>URL gambar tidak dapat dimuat</span>'">`;
       } else {
-        box.innerHTML = `<span style="color:#94a8a5;font-size:13px;">Preview foto akan muncul di sini</span>`;
+        box.innerHTML = `<span style="color:#94a3b8;font-size:13px;">Preview foto akan muncul di sini</span>`;
       }
     }
 
@@ -199,7 +238,7 @@
     async function saveBerita() {
       const title = document.getElementById('titleInput').value.trim();
       const slug = document.getElementById('slugInput').value.trim();
-      const category = document.getElementById('categoryInput').value;
+      const category = document.getElementById('categoryInput').value.trim();
       const author = document.getElementById('authorInput').value.trim() || 'Admin Yayasan';
       const dateISO = document.getElementById('dateInput').value;
       const image = document.getElementById('imageInput').value.trim();

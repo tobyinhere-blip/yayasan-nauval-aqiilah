@@ -142,7 +142,9 @@ const initialData = {
     announcementLink: "berita.html",
     announcementStatus: "active",
     pimpinanNama: "Ustadz Pembina Yayasan",
-    pimpinanJabatan: "Ketua Yayasan Islamic Center Abu Thalhah Al Anshari",
+    pimpinanJabatan: "Ketua Yayasan Pendidikan Nauval Aqiilah",
+    sambutanHeading: "Mewujudkan Generasi Emas",
+    sambutanHighlight: "Yayasan Pendidikan Nauval Aqiilah",
     pimpinanFoto: "foto_kepala_yayasan.webp",
     sambutanHtml: `<p>Bismillah, Selamat datang di official website Yayasan Islamic Center Abu Thalhah Al Anshari. Kami berkomitmen untuk menyajikan pendidikan islami yang mengintegrasikan Al-Qur'an, As-Sunnah, dan keunggulan akademik bagi generasi masa depan.</p>`,
     statSantri: "500+",
@@ -152,7 +154,7 @@ const initialData = {
     updatedAt: Date.now()
   },
   header_footer: {
-    headerBrandSubtitle: "Yayasan Islamic Center",
+    headerBrandSubtitle: "Yayasan Pendidikan",
     headerLogoUrl: "logo_yayasan.png",
     headerCtaText: "Hubungi Kami",
     headerCtaLink: "https://api.whatsapp.com/send/?phone=+62 852-9222-7887&text&type=phone_number&app_absent=0",
@@ -162,7 +164,7 @@ const initialData = {
     socialFacebook: "https://facebook.com",
     socialInstagram: "https://instagram.com",
     socialYoutube: "https://youtube.com",
-    footerCopyright: "© 2026 Yayasan Islamic Center Abu Thalhah Al Anshari. All rights reserved.",
+    footerCopyright: "© 2026 Yayasan Pendidikan Nauval Aqiilah. All rights reserved.",
     updatedAt: Date.now()
   }
 };

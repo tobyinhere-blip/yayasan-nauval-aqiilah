@@ -3,11 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title id="page-title">Detail Berita - Yayasan Islamic Center Abu Thalhah Al Anshari</title>
+    <title id="page-title">Detail Berita - Yayasan Pendidikan Nauval Aqiilah</title>
     
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Baca berita lengkap seputar kegiatan, prestasi, dakwah, dan pengumuman resmi Yayasan Islamic Center Abu Thalhah Al Anshari.">
-    <meta name="author" content="Yayasan Islamic Center Abu Thalhah Al Anshari">
+    <meta name="description" content="Baca berita lengkap seputar kegiatan, prestasi, pendidikan, dan pengumuman resmi Yayasan Pendidikan Nauval Aqiilah.">
+    <meta name="author" content="Yayasan Pendidikan Nauval Aqiilah">
     <meta name="robots" content="index, follow">
     
     <!-- Favicon -->
@@ -28,17 +28,21 @@
     <script is:inline type="module" src="/sman3palu.sch.id/build/assets/app-CIomGrQN.js"></script>
 
     <!-- Vanilla CSS Layout Overrides to prevent purge issues -->
-    <style>
+    <style is:global>
         @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
 
-        .text-smanti-orange { color: #107163 !important; }
-        .bg-smanti-orange { background-color: #107163 !important; }
-        .border-smanti-orange { border-color: #107163 !important; }
-        .hover\:text-smanti-orange:hover { color: #0f594e !important; }
-        .hover\:bg-smanti-orange:hover { background-color: #0d4d44 !important; }
-        .hover\:border-smanti-orange:hover { border-color: #107163 !important; }
-        .group-hover\:text-smanti-orange:hover { color: #0f594e !important; }
-        .selection\:bg-smanti-orange::selection { background-color: #107163 !important; }
+        .text-smanti-orange { color: #0284c7 !important; }
+        .bg-smanti-orange { background-color: #0284c7 !important; }
+        .border-smanti-orange { border-color: #0284c7 !important; }
+        .hover\:text-smanti-orange:hover { color: #0369a1 !important; }
+        .hover\:bg-smanti-orange:hover { background-color: #075985 !important; }
+        .hover\:border-smanti-orange:hover { border-color: #0284c7 !important; }
+        .group-hover\:text-smanti-orange:hover { color: #0369a1 !important; }
+        .selection\:bg-smanti-orange *::selection,
+        .selection\:bg-smanti-orange::selection { background-color: #0284c7 !important; color: #ffffff !important; }
+        .selection\:bg-smanti-orange *::-moz-selection,
+        .selection\:bg-smanti-orange::-moz-selection { background-color: #0284c7 !important; color: #ffffff !important; }
+        .hover\:text-white:hover { color: #ffffff !important; }
 
         @media (min-width: 768px) {
             .footer-grid-layout {
@@ -48,7 +52,7 @@
             }
         }
         .footer-brand-subtitle {
-            color: #34d399 !important;
+            color: #7dd3fc !important;
             font-weight: 700 !important;
             font-size: 11px !important;
             letter-spacing: 0.08em !important;
@@ -57,7 +61,7 @@
         .footer-heading-accent {
             width: 36px;
             height: 2px;
-            background-color: #10b981;
+            background-color: #38bdf8;
             margin-bottom: 1.25rem;
             display: block;
         }
@@ -71,11 +75,11 @@
             padding-bottom: 0.25rem;
         }
         .footer-nav-link:hover {
-            color: #34d399 !important;
+            color: #7dd3fc !important;
             transform: translateX(6px);
         }
         .footer-nav-link:hover .footer-nav-arrow {
-            color: #34d399 !important;
+            color: #7dd3fc !important;
         }
         .social-circle-btn {
             width: 42px;
@@ -90,18 +94,18 @@
             transition: all 0.3s ease;
         }
         .social-circle-btn:hover {
-            background-color: #059669;
+            background-color: #38bdf8;
             color: #ffffff;
-            border-color: #10b981;
+            border-color: #38bdf8;
             transform: translateY(-2px);
         }
 
-        .text-smanti-red { color: #107163 !important; }
-        .bg-smanti-red { background-color: #107163 !important; }
-        .border-smanti-red { border-color: #107163 !important; }
-        .hover\:bg-smanti-red:hover { background-color: #0d4d44 !important; }
-        .hover\:text-smanti-red:hover { color: #107163 !important; }
-        .border-l-smanti-red { border-left-color: #107163 !important; }
+        .text-smanti-red { color: #0284c7 !important; }
+        .bg-smanti-red { background-color: #0284c7 !important; }
+        .border-smanti-red { border-color: #0284c7 !important; }
+        .hover\:bg-smanti-red:hover { background-color: #075985 !important; }
+        .hover\:text-smanti-red:hover { color: #0284c7 !important; }
+        .border-l-smanti-red { border-left-color: #0284c7 !important; }
 
         .news-layout-wrapper {
             display: flex;
@@ -173,7 +177,7 @@
             border-radius: 12px;
             overflow: hidden;
             margin-bottom: 32px;
-            background-color: #f0fdf4;
+            background-color: #f0f9ff;
             border: 1px solid #f3f4f6;
             display: flex;
             justify-content: center;
@@ -209,7 +213,7 @@
         .news-body ul { list-style-type: disc; padding-left: 20px; margin-bottom: 20px; }
         .news-body li { margin-bottom: 8px; }
         .news-body blockquote {
-            border-left: 4px solid #107163;
+            border-left: 4px solid #0284c7;
             padding-left: 16px;
             font-style: italic;
             color: #4b5563;
@@ -223,7 +227,7 @@
             font-size: 18px;
             font-weight: 700;
             color: #111827;
-            border-left: 4px solid #107163;
+            border-left: 4px solid #0284c7;
             padding-left: 12px;
             line-height: 1.2;
             margin-bottom: 24px;
@@ -249,7 +253,7 @@
             height: 64px;
             border-radius: 8px;
             overflow: hidden;
-            background-color: #f0fdf4;
+            background-color: #f0f9ff;
             border: 1px solid #e5e7eb;
             flex-shrink: 0;
             display: flex;
@@ -279,7 +283,7 @@
         }
 
         .news-sidebar-card:hover .news-sidebar-card-title {
-            color: #107163;
+            color: #0284c7;
         }
     </style>
 </head>
@@ -294,11 +298,10 @@
             <!-- Logo & Branding -->
             <div class="flex items-center">
                 <a href="/" class="flex items-center gap-3">
-                    <img src="/logo_yayasan.png" class="h-12 w-auto object-contain" alt="Logo Yayasan Islamic Center Abu Thalhah Al Anshari">
+                    <img src="/logo_yayasan.png" class="h-12 w-auto object-contain" alt="Logo Yayasan Pendidikan Nauval Aqiilah">
                     <div class="flex flex-col justify-center leading-snug">
-                        <span class="font-sora font-semibold text-[10px] sm:text-[11px] uppercase tracking-wider text-smanti-orange">Yayasan Islamic Center</span>
-                        <span class="font-sora font-bold text-base uppercase tracking-tight text-gray-800">Abu Thalhah</span>
-                        <span class="font-sora font-bold text-base uppercase tracking-tight text-gray-800">Al Anshari</span>
+                        <span class="font-sora font-semibold text-[10px] sm:text-[11px] uppercase tracking-wider text-smanti-orange">Yayasan Pendidikan</span>
+                        <span class="font-sora font-bold text-base uppercase tracking-tight text-gray-800">Nauval Aqiilah</span>
                     </div>
                 </a>
             </div>
@@ -327,7 +330,7 @@
                 <a href="https://api.whatsapp.com/send/?phone=+62 852-9222-7887&text&type=phone_number&app_absent=0"
                     target="_blank" rel="noopener noreferrer"
                     class="bg-smanti-red hover:bg-smanti-orange text-white px-4 xl:px-5 py-2 rounded-sm font-semibold transition-colors flex items-center gap-2 text-sm shadow-sm"
-                    style="background-color: #107163 !important; color: #ffffff !important;">
+                    style="background-color: #0284c7 !important; color: #ffffff !important;">
                     <svg class="w-4 h-4 shrink-0" fill="#ffffff" viewBox="0 0 24 24">
                         <path fill="#ffffff" d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.893 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.105 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
                     </svg>
@@ -353,7 +356,7 @@
             <a href="/" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-smanti-orange hover:bg-gray-50">Beranda</a>
             <a href="/tentang-kami" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-smanti-orange hover:bg-gray-50">Tentang Kami</a>
             <a href="/unit-pendidikan" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-smanti-orange hover:bg-gray-50">Unit Pendidikan</a>
-            <a href="/berita" class="block px-3 py-2 rounded-md text-base font-medium text-smanti-orange bg-emerald-50">Berita</a>
+            <a href="/berita" class="block px-3 py-2 rounded-md text-base font-medium text-smanti-orange bg-sky-50">Berita</a>
             <a href="/galeri" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-smanti-orange hover:bg-gray-50">Galeri</a>
         </div>
     </div>
@@ -368,7 +371,7 @@
                 </div>
                 
                 <div id="article-content" class="hidden">
-                    <span id="article-category" class="inline-block px-3 py-1 bg-emerald-100 text-smanti-orange text-xs font-bold uppercase tracking-wider rounded-full mb-3"></span>
+                    <span id="article-category" class="inline-block px-3 py-1 bg-sky-100 text-smanti-orange text-xs font-bold uppercase tracking-wider rounded-full mb-3"></span>
                     <h1 id="article-title" class="news-title"></h1>
                     
                     <div class="news-meta">
@@ -410,24 +413,23 @@
             <div class="footer-grid-layout mb-12">
                 <div>
                     <a href="/" class="flex items-center gap-3 mb-6">
-                        <img src="/logo_yayasan.png" class="h-12 w-auto object-contain" alt="Logo Yayasan Islamic Center Abu Thalhah Al Anshari">
+                        <img src="/logo_yayasan.png" class="h-12 w-auto object-contain" alt="Logo Yayasan Pendidikan Nauval Aqiilah">
                         <div class="flex flex-col justify-center leading-snug">
-                            <span class="footer-brand-subtitle">Yayasan Islamic Center</span>
-                            <span class="font-sora font-bold text-base uppercase tracking-tight text-white">Abu Thalhah</span>
-                            <span class="font-sora font-bold text-base uppercase tracking-tight text-white">Al Anshari</span>
+                            <span class="footer-brand-subtitle">Yayasan Pendidikan</span>
+                            <span class="font-sora font-bold text-base uppercase tracking-tight text-white">Nauval Aqiilah</span>
                         </div>
                     </a>
                     <ul class="space-y-4 text-sm text-gray-300 font-poppins">
                         <li class="flex items-start gap-3">
-                            <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                             <span class="text-gray-300 leading-relaxed">Jl. Dewi Sartika No. 104 Palu Selatan, Kota Palu - Sulawesi Tengah, 94235</span>
                         </li>
                         <li class="flex items-center gap-3">
-                            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            <svg class="w-5 h-5 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
                             <span class="text-gray-300">+62 852-9222-7887</span>
                         </li>
                         <li class="flex items-center gap-3">
-                            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <svg class="w-5 h-5 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                             <span class="text-gray-300">info@yayasanabuthalhah.sch.id</span>
                         </li>
                     </ul>
@@ -437,11 +439,11 @@
                     <h4 class="font-sora text-white font-bold text-base mb-1">Link Terkait</h4>
                     <span class="footer-heading-accent"></span>
                     <ul class="space-y-4.5 text-sm font-poppins">
-                        <li><a href="/" class="footer-nav-link"><span class="footer-nav-arrow font-bold text-base text-emerald-400">&rsaquo;</span><span>Beranda</span></a></li>
-                        <li><a href="/tentang-kami" class="footer-nav-link"><span class="footer-nav-arrow font-bold text-base text-emerald-400">&rsaquo;</span><span>Tentang Kami</span></a></li>
-                        <li><a href="/unit-pendidikan" class="footer-nav-link"><span class="footer-nav-arrow font-bold text-base text-emerald-400">&rsaquo;</span><span>Unit Pendidikan</span></a></li>
-                        <li><a href="/berita" class="footer-nav-link"><span class="footer-nav-arrow font-bold text-base text-emerald-400">&rsaquo;</span><span>Berita</span></a></li>
-                        <li><a href="/galeri" class="footer-nav-link"><span class="footer-nav-arrow font-bold text-base text-emerald-400">&rsaquo;</span><span>Galeri</span></a></li>
+                        <li><a href="/" class="footer-nav-link"><span class="footer-nav-arrow font-bold text-base text-sky-400">&rsaquo;</span><span>Beranda</span></a></li>
+                        <li><a href="/tentang-kami" class="footer-nav-link"><span class="footer-nav-arrow font-bold text-base text-sky-400">&rsaquo;</span><span>Tentang Kami</span></a></li>
+                        <li><a href="/unit-pendidikan" class="footer-nav-link"><span class="footer-nav-arrow font-bold text-base text-sky-400">&rsaquo;</span><span>Unit Pendidikan</span></a></li>
+                        <li><a href="/berita" class="footer-nav-link"><span class="footer-nav-arrow font-bold text-base text-sky-400">&rsaquo;</span><span>Berita</span></a></li>
+                        <li><a href="/galeri" class="footer-nav-link"><span class="footer-nav-arrow font-bold text-base text-sky-400">&rsaquo;</span><span>Galeri</span></a></li>
                     </ul>
                 </div>
 
@@ -463,11 +465,11 @@
             </div>
 
             <div class="pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-400 font-poppins">
-                <p class="text-center md:text-left">&copy; 2026 Yayasan Islamic Center Abu Thalhah Al Anshari. All rights reserved.</p>
+                <p class="text-center md:text-left">&copy; 2026 Yayasan Pendidikan Nauval Aqiilah. All rights reserved.</p>
                 <div class="flex items-center gap-4">
-                    <a href="#" class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-sky-400 transition-colors">Privacy Policy</a>
                     <span class="text-gray-600">&bull;</span>
-                    <a href="#" class="hover:text-emerald-400 transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-sky-400 transition-colors">Terms of Service</a>
                 </div>
             </div>
         </div>
@@ -491,42 +493,42 @@
                 body: `<p class="mb-4">Sebagai wujud komitmen dalam meningkatkan kualitas pendidikan Islam, <strong>SDIT Al Mubarak</strong> secara resmi memulai pembangunan dan renovasi fasilitas sekolah. Kegiatan ini diawali dengan <strong>peletakan batu pertama</strong>, yang menjadi simbol dimulainya ikhtiar bersama dalam menghadirkan lingkungan belajar yang lebih nyaman, aman, dan representatif bagi para peserta didik.</p><p class="mb-4">Pembangunan ini bukan sekadar proyek fisik, melainkan bagian dari visi besar SDIT Al Mubarak dalam mencetak generasi Qur’ani yang berilmu, berakhlak mulia, dan siap menghadapi tantangan masa depan.</p>`
             },
             'juara-mtq': {
-                title: "Santri Yayasan Abu Thalhah Raih Juara Musabaqah Tilawatil Qur'an (MTQ) Tingkat Provinsi",
+                title: "Siswa Yayasan Pendidikan Nauval Aqiilah Raih Juara Musabaqah Tilawatil Qur'an (MTQ) Tingkat Provinsi",
                 author: "Admin Yayasan",
                 date: "29 Jul 2026",
                 category: "Prestasi Yayasan",
                 image: "/siswi-berprestasii.png",
-                body: `<p class="mb-4">Yayasan Islamic Center Abu Thalhah Al Anshari dengan rasa syukur yang mendalam mengumumkan prestasi luar biasa yang diraih oleh santriwati terbaik kami dalam ajang <strong>Musabaqah Tilawatil Qur'an (MTQ) Tingkat Provinsi Sulawesi Tengah 2026</strong>. Keberhasilan ini merupakan buah dari ketekunan, doa, dan bimbingan tanpa henti dari para asatidzah.</p><p class="mb-4">Dalam kompetisi yang berlangsung ketat dan diikuti oleh kafilah-kafilah terbaik dari berbagai kabupaten dan kota, santriwati kami berhasil menampilkan bacaan yang tartil, tajwid yang kokoh, serta keindahan lagu yang memukau para dewan hakim.</p>`
+                body: `<p class="mb-4">Yayasan Pendidikan Nauval Aqiilah dengan rasa syukur mengumumkan prestasi luar biasa yang diraih oleh peserta didik terbaik kami dalam ajang <strong>Musabaqah Tilawatil Qur'an (MTQ) Tingkat Provinsi 2026</strong>. Keberhasilan ini merupakan buah dari ketekunan, doa, dan bimbingan para pendidik.</p><p class="mb-4">Dalam kompetisi yang berlangsung ketat dan diikuti oleh kafilah-kafilah terbaik dari berbagai kabupaten dan kota, peserta didik kami berhasil menampilkan bacaan yang tartil dan tajwid yang kokoh.</p>`
             },
             'psb': {
-                title: "Penerimaan Santri Baru (PSB) Tahun Ajaran 2026/2027 Telah Resmi Dibuka",
+                title: "Penerimaan Peserta Didik Baru Tahun Ajaran 2026/2027 Telah Resmi Dibuka",
                 author: "Admin Yayasan",
                 date: "25 Jul 2026",
                 category: "Pengumuman",
                 image: "/cta-image.png",
-                body: `<p class="mb-4">Yayasan Islamic Center Abu Thalhah Al Anshari secara resmi membuka pendaftaran bagi calon santri dan siswa baru untuk tahun ajaran 2026/2027. Kami mengundang para orang tua untuk menitipkan pendidikan putra-putrinya di lembaga pendidikan kami yang berbasis nilai-nilai Islam, adab, dan tahfizh Al-Qur'an.</p>`
+                body: `<p class="mb-4">Yayasan Pendidikan Nauval Aqiilah secara resmi membuka pendaftaran bagi calon siswa dan peserta didik baru untuk tahun ajaran 2026/2027. Kami mengundang para orang tua untuk menitipkan pendidikan putra-putrinya di lembaga pendidikan kami yang mengedepankan ilmu pengetahuan, adab, dan karakter mulia.</p>`
             },
             'parenting': {
-                title: "Kajian Parenting Islami: Mendidik Anak dengan Keteladanan Akhlak Mulia",
+                title: "Kajian Parenting: Mendidik Anak dengan Keteladanan Akhlak Mulia",
                 author: "Admin Yayasan",
                 date: "23 Jul 2026",
                 category: "Kajian Dakwah",
                 image: "/sman3palu.sch.id/uploads/berita/1785161723_WhatsApp Image 2026-07-26 at 14.42.44.jpeg",
-                body: `<p class="mb-4">Dalam rangka mempererat sinergi antara pihak sekolah dan wali santri, Yayasan Islamic Center Abu Thalhah Al Anshari sukses menyelenggarakan kajian parenting bulanan dengan tema <strong>"Mendidik Anak dengan Keteladanan Akhlak Mulia"</strong>.</p>`
+                body: `<p class="mb-4">Dalam rangka mempererat sinergi antara pihak sekolah dan orang tua, Yayasan Pendidikan Nauval Aqiilah sukses menyelenggarakan kajian parenting bulanan dengan tema <strong>"Mendidik Anak dengan Keteladanan Akhlak Mulia"</strong>.</p>`
             },
             'program-tahfidz': {
-                title: "Program Unggulan Tahfidz Al-Qur'an & Olahraga Sunnah Memanah Santri",
+                title: "Program Unggulan Pengembangan Bakat & Karakter Peserta Didik",
                 author: "Admin Yayasan",
                 date: "20 Jul 2026",
                 category: "Kajian Dakwah",
                 image: "/sman3palu.sch.id/uploads/berita/1784805517_Screenshot 2026-07-23 at 19.17.55.png",
-                body: `<p class="mb-4">Yayasan Islamic Center Abu Thalhah Al Anshari terus berupaya mengoptimalkan bakat dan karakter santri melalui perpaduan program unggulan: <strong>tahfizh Al-Qur'an</strong> dan <strong>olahraga sunnah memanah</strong>.</p>`
+                body: `<p class="mb-4">Yayasan Pendidikan Nauval Aqiilah terus berupaya mengoptimalkan bakat dan karakter peserta didik melalui perpaduan program akademik dan pembinaan karakter unggulan.</p>`
             }
         };
 
         function renderArticle(id, article, allData) {
             if (!article) return;
-            document.getElementById('page-title').innerText = `${article.title || 'Detail Berita'} - Yayasan Islamic Center Abu Thalhah Al Anshari`;
+            document.getElementById('page-title').innerText = `${article.title || 'Detail Berita'} - Yayasan Pendidikan Nauval Aqiilah`;
             
             const catEl = document.getElementById('article-category');
             if (catEl) catEl.innerText = article.category || 'Berita';
@@ -606,7 +608,7 @@
                         imgMarkup = `<img src="${otherImg}" alt="" style="object-fit: contain; padding: 4px; width: 100%; height: 100%; display:block;">`;
                     }
                     card.innerHTML = `
-                        <div class="news-sidebar-card-img-wrapper" style="width: 64px !important; height: 64px !important; border-radius: 8px !important; overflow: hidden !important; background-color: #f0fdf4 !important; border: 1px solid #e5e7eb !important; flex-shrink: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important;">${imgMarkup}</div>
+                        <div class="news-sidebar-card-img-wrapper" style="width: 64px !important; height: 64px !important; border-radius: 8px !important; overflow: hidden !important; background-color: #f0f9ff !important; border: 1px solid #e5e7eb !important; flex-shrink: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important;">${imgMarkup}</div>
                         <div class="news-sidebar-card-content" style="flex: 1 1 0% !important; min-width: 0 !important;">
                             <h4 class="news-sidebar-card-title" style="font-family: Poppins, sans-serif !important; font-size: 14px !important; font-weight: 600 !important; color: #1f2937 !important; line-height: 1.4 !important; margin: 0 !important; display: -webkit-box !important; -webkit-line-clamp: 3 !important; -webkit-box-orient: vertical !important; overflow: hidden !important;">${other.title || ''}</h4>
                         </div>

@@ -18,12 +18,12 @@ export function getStaticPaths() {
     {
       params: { slug: 'juara-mtq' },
       props: {
-        title: "Santri Yayasan Abu Thalhah Raih Juara Musabaqah Tilawatil Qur'an (MTQ) Tingkat Provinsi",
+        title: "Siswa Yayasan Pendidikan Nauval Aqiilah Raih Juara Musabaqah Tilawatil Qur'an (MTQ) Tingkat Provinsi",
         author: 'Admin Yayasan',
         date: '29 Jul 2026',
         category: 'Prestasi Yayasan',
         image: '/siswi-berprestasii.png',
-        body: `<p class="mb-4">Prestasi membanggakan kembali diraih oleh santri Yayasan Islamic Center Abu Thalhah Al Anshari dalam kejuaraan MTQ tingkat provinsi. Dengan persiapan matang dan bimbingan para asatidzah, para santri mampu menunjukkan bacaan Al-Qur'an yang tajwid dan merdu.</p>`
+        body: `<p class="mb-4">Prestasi membanggakan kembali diraih oleh siswa Yayasan Pendidikan Nauval Aqiilah dalam kejuaraan MTQ tingkat provinsi. Dengan persiapan matang dan bimbingan para pendidik, para peserta didik mampu menunjukkan bacaan Al-Qur'an yang tartil dan merdu.</p>`
       }
     },
     {
@@ -34,7 +34,7 @@ export function getStaticPaths() {
         date: '25 Jul 2026',
         category: 'Pengumuman',
         image: '/cta-image.png',
-        body: `<p class="mb-4">Yayasan Islamic Center Abu Thalhah Al Anshari mengundang putra-putri terbaik bangsa untuk bergabung menjadi generasi Rabbani yang hafal Al-Qur'an dan berprestasi secara akademik.</p>`
+        body: `<p class="mb-4">Yayasan Pendidikan Nauval Aqiilah mengundang putra-putri terbaik bangsa untuk bergabung menjadi generasi berilmu, berakhlak mulia, dan berprestasi secara akademik.</p>`
       }
     }
   ];
@@ -43,7 +43,7 @@ export function getStaticPaths() {
 const { title, author, date, category, image, body } = Astro.props;
 ---
 
-<Layout title={`${title} - Yayasan Islamic Center Abu Thalhah Al Anshari`} activePage="berita">
+<Layout title={`${title} - Yayasan Pendidikan Nauval Aqiilah`} activePage="berita">
   
   <article class="py-16 lg:py-24 bg-white">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,7 +51,7 @@ const { title, author, date, category, image, body } = Astro.props;
       <!-- Article Header -->
       <div class="mb-8">
         <div class="flex items-center gap-3 mb-4">
-          <span class="bg-smanti-red text-white text-xs font-bold px-3 py-1 rounded-sm" style="background-color: #107163 !important;">
+          <span class="bg-smanti-red text-white text-xs font-bold px-3 py-1 rounded-sm" style="background-color: #0284c7 !important;">
             {category}
           </span>
           <span class="text-xs text-gray-500">{date}</span>

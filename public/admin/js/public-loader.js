@@ -19,8 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function applyHeaderFooter(d) {
       if (!d) return;
       
-      const brandSubtitle = d.headerBrandSubtitle || d.siteName;
-      if (brandSubtitle) {
+      const rawBrandSubtitle = d.headerBrandSubtitle || d.siteName;
+      if (rawBrandSubtitle) {
+        const brandSubtitle = rawBrandSubtitle
+          .replace(/Yayasan Islamic Center/gi, 'Yayasan Pendidikan');
         document.querySelectorAll('.footer-brand-subtitle, .site-title-text').forEach(el => {
           el.textContent = brandSubtitle;
         });
@@ -96,8 +98,12 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.footer-social-yt, a[aria-label="YouTube"]').forEach(el => { el.href = yt; });
       }
 
-      const copyright = d.footerCopyright;
-      if (copyright) {
+      const rawCopyright = d.footerCopyright;
+      if (rawCopyright) {
+        const copyright = rawCopyright
+          .replace(/Yayasan Islamic Center Abu Thalhah Al Anshari/gi, 'Yayasan Pendidikan Nauval Aqiilah')
+          .replace(/Yayasan Islamic Center Abu Thalhah/gi, 'Yayasan Pendidikan Nauval Aqiilah')
+          .replace(/Yayasan Islamic Center/gi, 'Yayasan Pendidikan');
         document.querySelectorAll('.footer-copyright-text').forEach(el => { el.textContent = copyright; });
         document.querySelectorAll('footer p').forEach(p => {
           if (p.textContent.includes('All rights reserved')) p.textContent = copyright;
@@ -137,9 +143,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const heroTitleEl = document.querySelector('.home-hero-title');
         if (heroTitleEl && d.heroTitle) {
           let titleFormatted = d.heroTitle;
-          if (!titleFormatted.includes('<br') && !titleFormatted.includes('<BR')) {
-            titleFormatted = titleFormatted.replace(/ (Abu Thalhah)/i, '<br /> $1');
-          }
           heroTitleEl.innerHTML = titleFormatted;
         }
 
@@ -167,6 +170,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Sambutan Pimpinan
+        const sambutanHeading = document.getElementById('sambutanHeadingText');
+        if (sambutanHeading && d.sambutanHeading) sambutanHeading.textContent = d.sambutanHeading;
+
+        const sambutanHighlight = document.getElementById('sambutanHeadingHighlight');
+        if (sambutanHighlight && d.sambutanHighlight) sambutanHighlight.textContent = d.sambutanHighlight;
+
         const pimpinanNama = document.getElementById('pimpinanNamaText');
         if (pimpinanNama && d.pimpinanNama) pimpinanNama.textContent = d.pimpinanNama;
 
@@ -290,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
                           onerror="this.src='/logo_yayasan.png';this.style.objectFit='contain';this.style.padding='8px'">
                   </div>
                   <div class="flex flex-col justify-start">
-                      <div class="text-xs font-bold uppercase tracking-wider mb-2" style="color: #107163 !important;">
+                      <div class="text-xs font-bold uppercase tracking-wider mb-2" style="color: #0284c7 !important;">
                           ${item.category || 'Berita'}
                       </div>
                       <h4 class="font-sora font-bold text-gray-900 text-lg group-hover:text-smanti-red transition-colors line-clamp-2 mb-2">
@@ -338,7 +347,7 @@ document.addEventListener('DOMContentLoaded', () => {
                       <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
                   </div>
                   <div class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-2 group-hover:translate-y-0 transition-transform">
-                      <span class="inline-block px-2 py-1 text-white text-xs font-bold uppercase tracking-wider mb-2 rounded-sm" style="background-color: #107163 !important;">${item.category || 'Galeri'}</span>
+                      <span class="inline-block px-2 py-1 text-white text-xs font-bold uppercase tracking-wider mb-2 rounded-sm" style="background-color: #0284c7 !important;">${item.category || 'Galeri'}</span>
                       <h3 class="font-sora font-bold text-lg text-white mb-1 line-clamp-2">
                           ${itemCaption}</h3>
                       <p class="text-gray-300 text-xs font-poppins">${item.date || ''}</p>

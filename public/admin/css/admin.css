@@ -1,34 +1,34 @@
 /* ==========================================================
-   ADMIN DASHBOARD CSS - Yayasan Islamic Center Abu Thalhah
+   ADMIN DASHBOARD CSS - Yayasan Pendidikan Nauval Aqiilah
    ========================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap');
 
 :root {
-  --brand-green: #107163;
-  --brand-green-dark: #0d5c50;
-  --brand-green-light: #e6f4f2;
-  --brand-green-mid: #1a9482;
-  --sidebar-bg: #0a2e28;
-  --sidebar-hover: #143d36;
-  --sidebar-active: #107163;
-  --sidebar-text: #a8d5cf;
+  --brand-green: #0284c7;
+  --brand-green-dark: #0369a1;
+  --brand-green-light: #e0f2fe;
+  --brand-green-mid: #0ea5e9;
+  --sidebar-bg: #082f49;
+  --sidebar-hover: #0c4a6e;
+  --sidebar-active: #0284c7;
+  --sidebar-text: #bae6fd;
   --sidebar-text-active: #ffffff;
-  --bg-page: #f0f4f3;
+  --bg-page: #f0f9ff;
   --bg-card: #ffffff;
-  --text-primary: #1a2e2b;
-  --text-secondary: #5a7572;
-  --text-muted: #94a8a5;
-  --border: #ddeae8;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
   --danger: #e53e3e;
   --danger-light: #fff5f5;
   --warning: #d69e2e;
   --warning-light: #fffff0;
-  --success: #107163;
-  --success-light: #e6f4f2;
+  --success: #0284c7;
+  --success-light: #e0f2fe;
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
-  --shadow-md: 0 4px 16px rgba(16, 113, 99, 0.12);
-  --shadow-lg: 0 8px 32px rgba(16, 113, 99, 0.18);
+  --shadow-md: 0 4px 16px rgba(2, 132, 199, 0.12);
+  --shadow-lg: 0 8px 32px rgba(2, 132, 199, 0.18);
   --radius: 12px;
   --radius-sm: 8px;
   --sidebar-width: 260px;
@@ -146,7 +146,7 @@ a { text-decoration: none; color: inherit; }
   left: -12px; top: 50%;
   transform: translateY(-50%);
   width: 3px; height: 70%;
-  background: #4dd9c7;
+  background: #38bdf8;
   border-radius: 0 4px 4px 0;
 }
 
@@ -294,7 +294,7 @@ a { text-decoration: none; color: inherit; }
 .stat-icon svg { width: 24px; height: 24px; }
 
 .stat-icon.green { background: var(--brand-green-light); color: var(--brand-green); }
-.stat-icon.teal  { background: #e0f7fa; color: #00838f; }
+.stat-icon.teal  { background: #e0f2fe; color: #0284c7; }
 .stat-icon.blue  { background: #e3f2fd; color: #1565c0; }
 .stat-icon.purple { background: #f3e5f5; color: #7b1fa2; }
 .stat-icon.amber { background: #fff8e1; color: #f57f17; }
@@ -344,7 +344,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .admin-table thead th {
-  background: #f8fafa;
+  background: #f8fafc;
   padding: 12px 16px;
   text-align: left;
   font-size: 11px;
@@ -362,7 +362,7 @@ a { text-decoration: none; color: inherit; }
 
 .admin-table tbody tr:last-child { border-bottom: none; }
 
-.admin-table tbody tr:hover { background: #f8fafa; }
+.admin-table tbody tr:hover { background: #f8fafc; }
 
 .admin-table tbody td {
   padding: 14px 16px;
@@ -375,7 +375,7 @@ a { text-decoration: none; color: inherit; }
   width: 52px; height: 38px;
   object-fit: cover;
   border-radius: 6px;
-  background: #f0f4f3;
+  background: #f0f9ff;
 }
 
 .badge {
@@ -494,7 +494,7 @@ a { text-decoration: none; color: inherit; }
 
 .form-input:focus, .form-select:focus, .form-textarea:focus {
   border-color: var(--brand-green);
-  box-shadow: 0 0 0 3px rgba(16,113,99,0.1);
+  box-shadow: 0 0 0 3px rgba(2,132,199,0.1);
 }
 
 .form-textarea { min-height: 120px; resize: vertical; }
@@ -510,7 +510,7 @@ a { text-decoration: none; color: inherit; }
   padding: 12px;
   display: flex; align-items: center; justify-content: center;
   min-height: 120px;
-  background: #f8fafa;
+  background: #f8fafc;
   margin-top: 8px;
 }
 
@@ -560,7 +560,7 @@ a { text-decoration: none; color: inherit; }
 
 .search-input-wrap input:focus {
   border-color: var(--brand-green);
-  box-shadow: 0 0 0 3px rgba(16,113,99,0.1);
+  box-shadow: 0 0 0 3px rgba(2,132,199,0.1);
 }
 
 /* ==============================
@@ -618,7 +618,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .toast svg { width: 18px; height: 18px; flex-shrink: 0; }
-.toast-success { background: var(--success-light); color: var(--success); border: 1.5px solid #b2dfdb; }
+.toast-success { background: var(--success-light); color: var(--success); border: 1.5px solid #bae6fd; }
 .toast-error { background: var(--danger-light); color: var(--danger); border: 1.5px solid #fed7d7; }
 
 /* ==============================
@@ -669,7 +669,7 @@ a { text-decoration: none; color: inherit; }
    ============================== */
 .login-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0a2e28 0%, #107163 60%, #1a9482 100%);
+  background: linear-gradient(135deg, #082f49 0%, #0284c7 60%, #0ea5e9 100%);
   display: flex; align-items: center; justify-content: center;
   padding: 20px;
 }
@@ -771,7 +771,7 @@ a { text-decoration: none; color: inherit; }
   border-radius: var(--radius);
   overflow: hidden;
   border: 1.5px solid var(--border);
-  background: #f8fafa;
+  background: #f8fafc;
   transition: var(--transition);
   position: relative;
 }

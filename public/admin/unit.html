@@ -77,17 +77,29 @@
             <textarea id="deskripsiInput" class="form-textarea" rows="3" placeholder="Deskripsi unit pendidikan..."></textarea>
           </div>
           <div class="form-group">
-            <label class="form-label">URL Gambar Sampul / Banner</label>
-            <input type="text" id="gambarInput" class="form-input" placeholder="https://..." oninput="previewUnitImg()">
+            <label class="form-label">Gambar Sampul / Banner</label>
+            <input type="file" id="unitFileInput" accept="image/*" style="display:none" onchange="handleUnitFileUpload(this, 'gambarInput', 'unitUploadStatus', previewUnitImg, 1200)">
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('unitFileInput').click()" style="width:100%;justify-content:center;margin-bottom:8px;">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px;height:18px"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              Pilih Sampul dari Laptop
+            </button>
+            <div class="form-hint" id="unitUploadStatus" style="margin-bottom:6px;">Atau tempel URL gambar di bawah ini.</div>
+            <input type="text" id="gambarInput" class="form-input" placeholder="https://... atau hasil upload otomatis" oninput="previewUnitImg()">
             <div class="img-preview-box" id="unitPreview" style="min-height:70px;margin-top:8px;">
-              <span style="color:#94a8a5;font-size:13px;">Preview Sampul</span>
+              <span style="color:#94a3b8;font-size:13px;">Preview Sampul</span>
             </div>
           </div>
           <div class="form-group">
-            <label class="form-label">URL Logo Unit (Lingkaran Beranda - Opsional)</label>
+            <label class="form-label">Logo Unit (Lingkaran Beranda - Opsional)</label>
+            <input type="file" id="logoFileInput" accept="image/*" style="display:none" onchange="handleUnitFileUpload(this, 'logoInput', 'logoUploadStatus', previewLogoImg, 400)">
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('logoFileInput').click()" style="width:100%;justify-content:center;margin-bottom:8px;">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px;height:18px"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              Pilih Logo dari Laptop
+            </button>
+            <div class="form-hint" id="logoUploadStatus" style="margin-bottom:6px;">Atau tempel URL logo di bawah ini.</div>
             <input type="text" id="logoInput" class="form-input" placeholder="https://... atau /logo_yayasan.png" oninput="previewLogoImg()">
             <div class="img-preview-box" id="logoPreview" style="min-height:60px;margin-top:8px;">
-              <span style="color:#94a8a5;font-size:13px;">Preview Logo</span>
+              <span style="color:#94a3b8;font-size:13px;">Preview Logo</span>
             </div>
           </div>
           <div class="form-group">
@@ -161,12 +173,12 @@
           <td>
             <div style="display:flex;align-items:center;gap:8px;">
               <img class="table-img" src="${fixAdminImgUrl(u.gambar)}" onerror="this.src='../logo_yayasan.png'" alt="Sampul">
-              <img src="${logoUrl}" style="width:32px;height:32px;border-radius:50%;object-fit:contain;background:#f0fdf4;border:1px solid #d1fae5;padding:2px;" onerror="this.src='../logo_yayasan.png'" title="Logo Beranda" alt="Logo">
+              <img src="${logoUrl}" style="width:32px;height:32px;border-radius:50%;object-fit:contain;background:#f0f9ff;border:1px solid #bae6fd;padding:2px;" onerror="this.src='../logo_yayasan.png'" title="Logo Beranda" alt="Logo">
             </div>
           </td>
           <td style="font-weight:600">${u.nama||'-'}</td>
           <td><span class="badge badge-green">${u.jenjang||'-'}</span></td>
-          <td style="text-align:center;color:#94a8a5">${u.urutan||1}</td>
+          <td style="text-align:center;color:#94a3b8">${u.urutan||1}</td>
           <td>
             <div style="display:flex;gap:6px;">
               <button class="btn-icon" onclick="openEditModal('${id}')"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
@@ -187,14 +199,18 @@
       document.getElementById('gambarInput').value = '';
       document.getElementById('logoInput').value = '';
       document.getElementById('urutanInput').value = '1';
-      document.getElementById('unitPreview').innerHTML = '<span style="color:#94a8a5;font-size:13px;">Preview Sampul</span>';
-      document.getElementById('logoPreview').innerHTML = '<span style="color:#94a8a5;font-size:13px;">Preview Logo</span>';
+      document.getElementById('unitUploadStatus').textContent = 'Atau tempel URL gambar di bawah ini.';
+      document.getElementById('logoUploadStatus').textContent = 'Atau tempel URL logo di bawah ini.';
+      document.getElementById('unitPreview').innerHTML = '<span style="color:#94a3b8;font-size:13px;">Preview Sampul</span>';
+      document.getElementById('logoPreview').innerHTML = '<span style="color:#94a3b8;font-size:13px;">Preview Logo</span>';
       document.getElementById('unitModal').style.display = 'flex';
     }
 
     function openEditModal(id) {
       editId = id;
       document.getElementById('modalTitle').textContent = 'Edit Unit Pendidikan';
+      document.getElementById('unitUploadStatus').textContent = 'Atau tempel URL gambar di bawah ini.';
+      document.getElementById('logoUploadStatus').textContent = 'Atau tempel URL logo di bawah ini.';
       db.ref(`unitPendidikan/${id}`).once('value').then(snap => {
         const u = snap.val();
         document.getElementById('namaInput').value = u.nama || '';
@@ -210,15 +226,34 @@
     }
 
     function closeModal() { document.getElementById('unitModal').style.display = 'none'; }
+
+    async function handleUnitFileUpload(input, targetId, statusId, previewFn, maxWidth) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById(statusId);
+      statusEl.textContent = 'Mengompres foto...';
+      try {
+        const { dataUrl, sizeKB } = await compressImageFile(file, maxWidth);
+        document.getElementById(targetId).value = dataUrl;
+        previewFn();
+        statusEl.textContent = `Siap disimpan: ${file.name} (${sizeKB} KB)`;
+        showToast('Foto berhasil dimuat dan dikompres!', 'success');
+      } catch (err) {
+        statusEl.textContent = 'Gagal memuat gambar.';
+        showToast(err.message, 'error');
+      }
+      input.value = '';
+    }
+
     function previewUnitImg() {
       const url = document.getElementById('gambarInput').value.trim();
       const box = document.getElementById('unitPreview');
-      box.innerHTML = url ? `<img src="${fixAdminImgUrl(url)}" style="max-height:70px;max-width:100%;border-radius:6px;object-fit:cover;" onerror="this.parentElement.innerHTML='<span style=color:#e53e3e;font-size:12px>Tidak dapat dimuat</span>'">` : '<span style="color:#94a8a5;font-size:13px;">Preview Sampul</span>';
+      box.innerHTML = url ? `<img src="${fixAdminImgUrl(url)}" style="max-height:70px;max-width:100%;border-radius:6px;object-fit:cover;" onerror="this.parentElement.innerHTML='<span style=color:#e53e3e;font-size:12px>Tidak dapat dimuat</span>'">` : '<span style="color:#94a3b8;font-size:13px;">Preview Sampul</span>';
     }
     function previewLogoImg() {
       const url = document.getElementById('logoInput').value.trim();
       const box = document.getElementById('logoPreview');
-      box.innerHTML = url ? `<img src="${fixAdminImgUrl(url)}" style="max-height:50px;max-width:100%;border-radius:50%;object-fit:contain;background:#f0fdf4;padding:4px;border:1px solid #d1fae5;" onerror="this.parentElement.innerHTML='<span style=color:#e53e3e;font-size:12px>Tidak dapat dimuat</span>'">` : '<span style="color:#94a8a5;font-size:13px;">Preview Logo</span>';
+      box.innerHTML = url ? `<img src="${fixAdminImgUrl(url)}" style="max-height:50px;max-width:100%;border-radius:50%;object-fit:contain;background:#f0f9ff;padding:4px;border:1px solid #bae6fd;" onerror="this.parentElement.innerHTML='<span style=color:#e53e3e;font-size:12px>Tidak dapat dimuat</span>'">` : '<span style="color:#94a3b8;font-size:13px;">Preview Logo</span>';
     }
 
     async function saveUnit() {

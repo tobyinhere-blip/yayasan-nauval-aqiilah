@@ -1,13 +1,13 @@
-// Firebase Configuration - Yayasan Islamic Center Abu Thalhah Al Anshari
+// Firebase Configuration - Yayasan Pendidikan Nauval Aqiilah
 const firebaseConfig = {
-  apiKey: "AIzaSyDv3QiI8QWDvd_CS5c03PWLhtxhaOcDwgw",
-  authDomain: "yayasan-abu-thalhah.firebaseapp.com",
-  databaseURL: "https://yayasan-abu-thalhah-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "yayasan-abu-thalhah",
-  storageBucket: "yayasan-abu-thalhah.firebasestorage.app",
-  messagingSenderId: "607430170205",
-  appId: "1:607430170205:web:26a6ca44311e0f6b349fb4",
-  measurementId: "G-BPXCCLSWVB"
+  apiKey: "AIzaSyAxl7rqqIeSPL-ZW3yQhGH46XGsKkQuU7c",
+  authDomain: "y-n-a-f38ec.firebaseapp.com",
+  databaseURL: "https://y-n-a-f38ec-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "y-n-a-f38ec",
+  storageBucket: "y-n-a-f38ec.firebasestorage.app",
+  messagingSenderId: "143645112089",
+  appId: "1:143645112089:web:48f309c4dd8d56608b3788",
+  measurementId: "G-SC04DK1QNT"
 };
 
 if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);

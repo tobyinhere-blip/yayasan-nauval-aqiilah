@@ -110,9 +110,28 @@
             <label class="form-label">Jabatan</label>
             <input type="text" id="pimpinanJabatan" class="form-input" value="Kepala Yayasan" placeholder="Ketua Yayasan Islamic Center Abu Thalhah">
           </div>
+          <div class="form-group col-6">
+            <label class="form-label">Judul Sambutan (Baris 1)</label>
+            <input type="text" id="sambutanHeading" class="form-input" value="Mewujudkan Generasi Emas" placeholder="Mewujudkan Generasi Emas">
+          </div>
+          <div class="form-group col-6">
+            <label class="form-label">Subjudul Sambutan (Teks Biru)</label>
+            <input type="text" id="sambutanHighlight" class="form-input" value="Yayasan Pendidikan Nauval Aqiilah" placeholder="Yayasan Pendidikan Nauval Aqiilah">
+          </div>
           <div class="form-group col-12">
-            <label class="form-label">Foto Pimpinan URL</label>
-            <input type="text" id="pimpinanFoto" class="form-input" value="foto_kepala_yayasan.webp" placeholder="foto_kepala_yayasan.webp">
+            <label class="form-label">Foto Pimpinan / Kepala Yayasan</label>
+            <input type="file" id="pimpinanFileInput" accept="image/*" style="display:none" onchange="handlePimpinanFileUpload(this)">
+            <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" onclick="document.getElementById('pimpinanFileInput').click()">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px;height:18px"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                Pilih Foto dari Laptop
+              </button>
+              <span class="form-hint" id="pimpinanUploadStatus" style="margin:0;">Otomatis dikompres agar ringan (JPG, PNG, WebP).</span>
+            </div>
+            <input type="text" id="pimpinanFoto" class="form-input" value="foto_kepala_yayasan.webp" placeholder="https://... atau hasil upload otomatis" oninput="previewPimpinanImg()">
+            <div class="img-preview-box" id="pimpinanPreview" style="min-height:90px;margin-top:8px;">
+              <span style="color:#94a3b8;font-size:13px;">Preview Foto</span>
+            </div>
           </div>
         </div>
         <div class="form-group">
@@ -127,7 +146,7 @@
           <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
           Kartu Unit Pendidikan di Beranda
         </div>
-        <div style="font-weight:700;font-size:14px;color:#107163;margin-bottom:12px;display:flex;align-items:center;gap:6px;">
+        <div style="font-weight:700;font-size:14px;color:#0284c7;margin-bottom:12px;display:flex;align-items:center;gap:6px;">
           <span>🏫 Unit 1: Raudhatul Athfal Ath Thahirah</span>
         </div>
         <div class="form-grid mb-6">
@@ -145,7 +164,7 @@
           </div>
         </div>
 
-        <div style="font-weight:700;font-size:14px;color:#107163;margin-bottom:12px;display:flex;align-items:center;gap:6px;border-top:1px dashed #e5e7eb;padding-top:16px;">
+        <div style="font-weight:700;font-size:14px;color:#0284c7;margin-bottom:12px;display:flex;align-items:center;gap:6px;border-top:1px dashed #e5e7eb;padding-top:16px;">
           <span>🏫 Unit 2: Madrasah Ibtidaiyah Ihyah Assunnah</span>
         </div>
         <div class="form-grid">
@@ -215,7 +234,10 @@
 
       if (d.pimpinanNama) document.getElementById('pimpinanNama').value = d.pimpinanNama;
       if (d.pimpinanJabatan) document.getElementById('pimpinanJabatan').value = d.pimpinanJabatan;
+      if (d.sambutanHeading) document.getElementById('sambutanHeading').value = d.sambutanHeading;
+      if (d.sambutanHighlight) document.getElementById('sambutanHighlight').value = d.sambutanHighlight;
       if (d.pimpinanFoto) document.getElementById('pimpinanFoto').value = d.pimpinanFoto;
+      previewPimpinanImg();
       if (d.sambutanHtml) quillSambutan.root.innerHTML = d.sambutanHtml;
 
 
@@ -226,6 +248,35 @@
       if (d.unit2Logo) document.getElementById('unit2Logo').value = d.unit2Logo;
       if (d.unit2Desc) document.getElementById('unit2Desc').value = d.unit2Desc;
     });
+
+    function previewPimpinanImg() {
+      const url = document.getElementById('pimpinanFoto').value.trim();
+      const box = document.getElementById('pimpinanPreview');
+      if (!box) return;
+      box.innerHTML = url
+        ? `<img src="${fixAdminImgUrl(url)}" alt="" style="max-height:110px;max-width:100%;border-radius:8px;object-fit:cover;" onerror="this.parentElement.innerHTML='<span style=color:#e53e3e;font-size:12px>Gambar tidak dapat dimuat</span>'">`
+        : '<span style="color:#94a3b8;font-size:13px;">Preview Foto</span>';
+    }
+
+    async function handlePimpinanFileUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('pimpinanUploadStatus');
+      statusEl.textContent = 'Mengompres foto...';
+      try {
+        const { dataUrl, sizeKB } = await compressImageFile(file, 1000);
+        document.getElementById('pimpinanFoto').value = dataUrl;
+        previewPimpinanImg();
+        statusEl.textContent = `Siap disimpan: ${file.name} (${sizeKB} KB)`;
+        showToast('Foto berhasil dimuat dan dikompres!', 'success');
+      } catch (err) {
+        statusEl.textContent = 'Otomatis dikompres agar ringan (JPG, PNG, WebP).';
+        showToast(err.message, 'error');
+      }
+      input.value = '';
+    }
+
+    previewPimpinanImg();
 
     async function saveBeranda() {
       const btn = document.getElementById('saveBtn');
@@ -249,6 +300,8 @@
 
           pimpinanNama: document.getElementById('pimpinanNama').value.trim(),
           pimpinanJabatan: document.getElementById('pimpinanJabatan').value.trim(),
+          sambutanHeading: document.getElementById('sambutanHeading').value.trim(),
+          sambutanHighlight: document.getElementById('sambutanHighlight').value.trim(),
           pimpinanFoto: document.getElementById('pimpinanFoto').value.trim(),
           sambutanHtml: quillSambutan.root.innerHTML,
 

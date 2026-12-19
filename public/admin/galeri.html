@@ -53,11 +53,20 @@
       <div class="modal-body">
         <div class="form-grid" style="gap:14px;">
           <div class="form-group">
-            <label class="form-label">URL Foto <span class="required">*</span></label>
-            <input type="text" id="fotoUrl" class="form-input" placeholder="https://..." oninput="previewGaleriImg()">
+            <label class="form-label">Upload dari Laptop / Folder</label>
+            <input type="file" id="galeriFileInput" accept="image/*" style="display:none" onchange="handleGaleriFileUpload(this)">
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('galeriFileInput').click()" style="width:100%;justify-content:center;">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px;height:18px"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              Pilih Foto dari Laptop
+            </button>
+            <div class="form-hint" id="galeriUploadStatus">Otomatis dikompres agar ringan (JPG, PNG, WebP).</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Atau URL Foto <span class="required">*</span></label>
+            <input type="text" id="fotoUrl" class="form-input" placeholder="https://... atau hasil upload otomatis" oninput="previewGaleriImg()">
           </div>
           <div class="img-preview-box" id="galeriPreview" style="min-height:80px;">
-            <span style="color:#94a8a5;font-size:13px;">Preview</span>
+            <span style="color:#94a3b8;font-size:13px;">Preview</span>
           </div>
           <div class="form-group">
             <label class="form-label">Keterangan Foto</label>
@@ -65,12 +74,19 @@
           </div>
           <div class="form-group">
             <label class="form-label">Kategori</label>
-            <select id="fotoCategory" class="form-select">
-              <option value="Kegiatan">Kegiatan</option>
-              <option value="Prestasi">Prestasi</option>
-              <option value="Fasilitas">Fasilitas</option>
-              <option value="Lainnya">Lainnya</option>
-            </select>
+            <input type="text" id="fotoCategory" list="galeriCategoryOptions" class="form-input" value="Kegiatan" placeholder="Pilih atau ketik kategori...">
+            <datalist id="galeriCategoryOptions">
+              <option value="Kegiatan">
+              <option value="Prestasi">
+              <option value="Fasilitas">
+              <option value="Lainnya">
+            </datalist>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+              <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px;font-size:11px;" onclick="setGaleriCategory('Kegiatan')">Kegiatan</button>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px;font-size:11px;" onclick="setGaleriCategory('Prestasi')">Prestasi</button>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px;font-size:11px;" onclick="setGaleriCategory('Fasilitas')">Fasilitas</button>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px;font-size:11px;" onclick="setGaleriCategory('Lainnya')">Lainnya</button>
+            </div>
           </div>
         </div>
       </div>
@@ -88,7 +104,7 @@
         <div class="modal-title" style="color:#e53e3e">Hapus Foto</div>
         <button onclick="closeDeleteModal()" class="btn-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
       </div>
-      <div class="modal-body"><p style="font-size:14px;color:#5a7572">Yakin ingin menghapus foto ini? Tindakan tidak dapat dibatalkan.</p></div>
+      <div class="modal-body"><p style="font-size:14px;color:#475569">Yakin ingin menghapus foto ini? Tindakan tidak dapat dibatalkan.</p></div>
       <div class="modal-footer">
         <button onclick="closeDeleteModal()" class="btn btn-outline">Batal</button>
         <button onclick="doDelete()" class="btn btn-danger">Hapus</button>
@@ -150,13 +166,15 @@
       document.getElementById('fotoUrl').value = '';
       document.getElementById('fotoCaption').value = '';
       document.getElementById('fotoCategory').value = 'Kegiatan';
-      document.getElementById('galeriPreview').innerHTML = '<span style="color:#94a8a5;font-size:13px;">Preview</span>';
+      document.getElementById('galeriUploadStatus').textContent = 'Otomatis dikompres agar ringan (JPG, PNG, WebP).';
+      document.getElementById('galeriPreview').innerHTML = '<span style="color:#94a3b8;font-size:13px;">Preview</span>';
       document.getElementById('addModal').style.display = 'flex';
     }
 
     function openEditModal(id) {
       editId = id;
       document.getElementById('modalTitle').textContent = 'Edit Foto';
+      document.getElementById('galeriUploadStatus').textContent = 'Otomatis dikompres agar ringan (JPG, PNG, WebP).';
       db.ref(`galeri/${id}`).once('value').then(snap => {
         const f = snap.val();
         document.getElementById('fotoUrl').value = f.url || '';
@@ -169,10 +187,28 @@
 
     function closeAddModal() { document.getElementById('addModal').style.display = 'none'; }
 
+    async function handleGaleriFileUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('galeriUploadStatus');
+      statusEl.textContent = 'Mengompres foto...';
+      try {
+        const { dataUrl, sizeKB } = await compressImageFile(file);
+        document.getElementById('fotoUrl').value = dataUrl;
+        previewGaleriImg();
+        statusEl.textContent = `Siap disimpan: ${file.name} (${sizeKB} KB)`;
+        showToast('Foto berhasil dimuat dan dikompres!', 'success');
+      } catch (err) {
+        statusEl.textContent = 'Otomatis dikompres agar ringan (JPG, PNG, WebP).';
+        showToast(err.message, 'error');
+      }
+      input.value = '';
+    }
+
     function previewGaleriImg() {
       const url = document.getElementById('fotoUrl').value.trim();
       const box = document.getElementById('galeriPreview');
-      box.innerHTML = url ? `<img src="${fixAdminImgUrl(url)}" style="max-height:100px;max-width:100%;border-radius:6px;object-fit:cover;" onerror="this.parentElement.innerHTML='<span style=color:#e53e3e;font-size:12px>Tidak dapat dimuat</span>'">` : '<span style="color:#94a8a5;font-size:13px;">Preview</span>';
+      box.innerHTML = url ? `<img src="${fixAdminImgUrl(url)}" style="max-height:100px;max-width:100%;border-radius:6px;object-fit:cover;" onerror="this.parentElement.innerHTML='<span style=color:#e53e3e;font-size:12px>Tidak dapat dimuat</span>'">` : '<span style="color:#94a3b8;font-size:13px;">Preview</span>';
     }
 
     async function saveFoto() {
@@ -183,7 +219,7 @@
       const payload = {
         url,
         caption: document.getElementById('fotoCaption').value.trim(),
-        category: document.getElementById('fotoCategory').value,
+        category: document.getElementById('fotoCategory').value.trim() || 'Kegiatan',
         createdAt: editId ? ((await db.ref(`galeri/${editId}/createdAt`).once('value')).val()) : Date.now()
       };
       try {
@@ -193,6 +229,10 @@
         closeAddModal();
       } catch(err) { showToast('Gagal: ' + err.message, 'error'); }
       btn.disabled = false; btn.textContent = 'Simpan Foto';
+    }
+
+    function setGaleriCategory(val) {
+      document.getElementById('fotoCategory').value = val;
     }
 
     function openDeleteModal(id) { deleteId = id; document.getElementById('deleteModal').style.display = 'flex'; }

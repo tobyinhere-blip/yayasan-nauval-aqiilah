@@ -24,7 +24,7 @@ function injectSidebar(activeKey) {
       <div class="sidebar-logo">
         <img src="../logo_yayasan.png" alt="Logo" onerror="this.style.display='none'">
         <div class="sidebar-logo-text">
-          <span class="org-name">Abu Thalhah Al Anshari</span>
+          <span class="org-name">Nauval Aqiilah</span>
           <span class="org-sub">Admin Dashboard</span>
         </div>
       </div>
@@ -103,5 +103,43 @@ function fixAdminImgUrl(url) {
     return url;
   }
   return '../' + url;
+}
+
+// Compress local image file to lightweight WebP/JPEG Data URL for Firebase RTDB
+function compressImageFile(file, maxWidth = 1200, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    if (!file || !file.type || !file.type.startsWith('image/')) {
+      reject(new Error('File yang dipilih harus berupa gambar (JPG, PNG, WebP).'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Format gambar tidak didukung browser.'));
+      img.onload = () => {
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > maxWidth) {
+          h = Math.round((h * maxWidth) / w);
+          w = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+
+        let dataUrl = canvas.toDataURL('image/webp', quality);
+        if (!dataUrl.startsWith('data:image/webp')) {
+          dataUrl = canvas.toDataURL('image/jpeg', quality);
+        }
+        const sizeKB = Math.round((dataUrl.length * 3) / 4 / 1024);
+        resolve({ dataUrl, sizeKB, width: w, height: h });
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
 }
 

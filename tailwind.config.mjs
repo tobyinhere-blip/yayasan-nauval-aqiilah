@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        'smanti-red': '#107163',
-        'smanti-orange': '#168f7d',
+        'smanti-red': '#0284c7',
+        'smanti-orange': '#0ea5e9',
         'smanti-yellow': '#f59e0b',
       },
       fontFamily: {
